@@ -1,26 +1,64 @@
+import { Button } from "@/components/Button";
 import { Input } from "@/components/Input";
-import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Link } from "expo-router";
+import {
+  Alert,
+  Image,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 
 export default function Index() {
+  function handleSignIn() {
+    Alert.alert("Login", "Login clicked");
+  }
+
   return (
-    <ScrollView>
-      <View style={styles.container}>
-        <Image
-          source={require("@/assets/img1.jpg")}
-          style={styles.illustration}
-        />
-        <Text style={styles.title}>Sign in</Text>
-        <Text style={styles.subtitle}>
-          Access your account with e-mail and password.
-        </Text>
+    <KeyboardAvoidingView
+      style={{ flex: 1 }}
+      behavior={Platform.select({ ios: "padding", android: "height" })}
+    >
+      <ScrollView
+        contentContainerStyle={{ flexGrow: 1 }}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.container}>
+          <Image
+            source={require("@/assets/img1.png")}
+            style={styles.illustration}
+          />
+          <Text style={styles.title}>Sign in</Text>
+          <Text style={styles.subtitle}>
+            Access your account with e-mail and password.
+          </Text>
 
-        <View style={styles.form}>
-          <Input placeholder="E-mail" keyboardType="email-address" />
+          <View style={styles.form}>
+            <Input
+              placeholder="E-mail"
+              keyboardType="email-address"
+              onChangeText={text => console.log(text)}
+            />
 
-          <Input placeholder="Password" secureTextEntry />
+            <Input placeholder="Password" secureTextEntry={true} />
+
+            <Button label="Sign In" onPress={() => handleSignIn()} />
+          </View>
+
+          <Text style={styles.footerText}>
+            Don't have an account yet?
+            <Link href="/signup" style={styles.footerLink}>
+              {" "}
+              Sign up now
+            </Link>
+          </Text>
         </View>
-      </View>
-    </ScrollView>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -46,5 +84,14 @@ const styles = StyleSheet.create({
   form: {
     marginTop: 24,
     gap: 12,
+  },
+  footerText: {
+    textAlign: "center",
+    marginTop: 24,
+    color: "#585860",
+  },
+  footerLink: {
+    color: "#4F6CF3",
+    fontWeight: "700",
   },
 });

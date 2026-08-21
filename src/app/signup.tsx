@@ -1,5 +1,6 @@
 import { Button } from "@/components/Button";
 import { Input } from "@/components/Input";
+import { useAppColors } from "@/theme";
 import { Link } from "expo-router";
 import {
   Image,
@@ -12,6 +13,8 @@ import {
 } from "react-native";
 
 export default function SignUp() {
+  const colors = useAppColors();
+
   return (
     <KeyboardAvoidingView
       style={{ flex: 1 }}
@@ -22,13 +25,17 @@ export default function SignUp() {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.container}>
+        <View
+          style={[styles.container, { backgroundColor: colors.background }]}
+        >
           <Image
             source={require("@/assets/img1.png")}
             style={styles.illustration}
           />
-          <Text style={styles.title}>Sign up</Text>
-          <Text style={styles.subtitle}>Create your account</Text>
+          <Text style={[styles.title, { color: colors.text }]}>Sign up</Text>
+          <Text style={[styles.subtitle, { color: colors.mutedText }]}>
+            Create your account
+          </Text>
 
           <View style={styles.form}>
             <Input placeholder="Name" />
@@ -42,9 +49,9 @@ export default function SignUp() {
             <Button label="Create" />
           </View>
 
-          <Text style={styles.footerText}>
+          <Text style={[styles.footerText, { color: colors.mutedText }]}>
             Already have an account?
-            <Link href="/" style={styles.footerLink}>
+            <Link href="/" style={[styles.footerLink, { color: colors.link }]}>
               {" "}
               Log in
             </Link>
@@ -58,7 +65,6 @@ export default function SignUp() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fdfdfd",
     padding: 32,
   },
   illustration: {
@@ -81,10 +87,8 @@ const styles = StyleSheet.create({
   footerText: {
     textAlign: "center",
     marginTop: 24,
-    color: "#585860",
   },
   footerLink: {
-    color: "#4F6CF3",
     fontWeight: "700",
   },
 });

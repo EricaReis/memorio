@@ -1,11 +1,23 @@
+import { useAppColors } from "@/theme";
 import { StyleSheet, TextInput, TextInputProps } from "react-native";
 
 export function Input({ placeholder, style, ...rest }: TextInputProps) {
+  const colors = useAppColors();
+
   return (
     <TextInput
       {...rest}
-      style={[styles.input, style]}
+      style={[
+        styles.input,
+        {
+          backgroundColor: colors.surface,
+          borderColor: colors.border,
+          color: colors.text,
+        },
+        style,
+      ]}
       placeholder={placeholder}
+      placeholderTextColor={colors.mutedText}
     />
   );
 }

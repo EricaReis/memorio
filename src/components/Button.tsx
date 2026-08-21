@@ -1,3 +1,4 @@
+import { useAppColors } from "@/theme";
 import {
   StyleSheet,
   Text,
@@ -10,13 +11,15 @@ type ButtonProps = TouchableOpacityProps & {
 };
 
 export function Button({ label, style, ...rest }: ButtonProps) {
+  const colors = useAppColors();
+
   return (
     <TouchableOpacity
       {...rest}
-      style={[styles.container, style]}
+      style={[styles.container, { backgroundColor: colors.primary }, style]}
       activeOpacity={0.7}
     >
-      <Text style={styles.label}>{label}</Text>
+      <Text style={[styles.label, { color: colors.onPrimary }]}>{label}</Text>
     </TouchableOpacity>
   );
 }

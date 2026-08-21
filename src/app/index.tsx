@@ -1,6 +1,8 @@
 import { Button } from "@/components/Button";
 import { Input } from "@/components/Input";
+import { useAppColors } from "@/theme";
 import { Link } from "expo-router";
+import { useState } from "react";
 import {
   Alert,
   Image,
@@ -13,8 +15,16 @@ import {
 } from "react-native";
 
 export default function Index() {
+  const colors = useAppColors();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
   function handleSignIn() {
-    Alert.alert("Login", "Login clicked");
+    if (!email.trim() || !password.trim()) {
+      Alert.alert("Sign In", "Enter your email and password");
+    }
+
+    Alert.alert("Welcome!", `Login with: ${email}`);
   }
 
   return (
@@ -27,13 +37,15 @@ export default function Index() {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.container}>
+        <View
+          style={[styles.container, { backgroundColor: colors.background }]}
+        >
           <Image
             source={require("@/assets/img1.png")}
             style={styles.illustration}
           />
-          <Text style={styles.title}>Sign in</Text>
-          <Text style={styles.subtitle}>
+          <Text style={[styles.title, { color: colors.text }]}>Sign in</Text>
+          <Text style={[styles.subtitle, { color: colors.mutedText }]}>
             Access your account with e-mail and password.
           </Text>
 
@@ -41,17 +53,24 @@ export default function Index() {
             <Input
               placeholder="E-mail"
               keyboardType="email-address"
-              onChangeText={text => console.log(text)}
+              onChangeText={setEmail}
             />
 
-            <Input placeholder="Password" secureTextEntry={true} />
+            <Input
+              placeholder="Password"
+              secureTextEntry={true}
+              onChangeText={setPassword}
+            />
 
             <Button label="Sign In" onPress={() => handleSignIn()} />
           </View>
 
-          <Text style={styles.footerText}>
+          <Text style={[styles.footerText, { color: colors.mutedText }]}>
             Don't have an account yet?
-            <Link href="/signup" style={styles.footerLink}>
+            <Link
+              href="/signup"
+              style={[styles.footerLink, { color: colors.link }]}
+            >
               {" "}
               Sign up now
             </Link>
@@ -65,7 +84,6 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fdfdfd",
     padding: 32,
   },
   illustration: {
@@ -88,10 +106,8 @@ const styles = StyleSheet.create({
   footerText: {
     textAlign: "center",
     marginTop: 24,
-    color: "#585860",
   },
   footerLink: {
-    color: "#4F6CF3",
     fontWeight: "700",
   },
 });

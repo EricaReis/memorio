@@ -1,8 +1,9 @@
 import { Button } from "@/components/Button";
 import { Input } from "@/components/Input";
+import { supabase } from "@/lib/supabase";
 import { useAppColors } from "@/theme";
-import { Link } from "expo-router";
-import { useState } from "react";
+import { Link, useRouter } from "expo-router";
+import { useEffect, useState } from "react";
 import {
   Alert,
   Image,
@@ -16,15 +17,52 @@ import {
 
 export default function Index() {
   const colors = useAppColors();
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  function handleSignIn() {
+  useEffect(() => {
+    let isMounted = true;
+
+    supabase.auth.getSession().then(({ data }) => {
+      if (isMounted && data.session) {
+        router.replace("/home");
+      }
+    });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [router]);
+
+  async function handleSignIn() {
     if (!email.trim() || !password.trim()) {
       Alert.alert("Sign In", "Enter your email and password");
+      return;
     }
 
-    Alert.alert("Welcome!", `Login with: ${email}`);
+    setIsLoading(true);
+
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
+
+      if (error) {
+        throw error;
+      }
+
+      router.replace("/home");
+    } catch (error) {
+      Alert.alert(
+        "Sign In",
+        error instanceof Error ? error.message : "Unable to sign in.",
+      );
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -53,16 +91,25 @@ export default function Index() {
             <Input
               placeholder="E-mail"
               keyboardType="email-address"
+              autoCapitalize="none"
+              autoComplete="email"
+              editable={!isLoading}
               onChangeText={setEmail}
             />
 
             <Input
               placeholder="Password"
-              secureTextEntry={true}
+              secureTextEntry
+              autoComplete="current-password"
+              editable={!isLoading}
               onChangeText={setPassword}
             />
 
-            <Button label="Sign In" onPress={() => handleSignIn()} />
+            <Button
+              label={isLoading ? "Signing in..." : "Sign In"}
+              disabled={isLoading}
+              onPress={handleSignIn}
+            />
           </View>
 
           <Text style={[styles.footerText, { color: colors.mutedText }]}>
